@@ -68,6 +68,7 @@ class TestNumbaImport(TestCase):
                    'numba.core.optional',
                    'numba.misc.gdb_hook',
                    'numba.misc.literal',
+                   'numba.misc.branch_hints',
                    'numba.misc.cffiimpl',
                    'numba.np.linalg',
                    'numba.np.polynomial',

@@ -91,6 +91,24 @@ def literal_unroll(container):
     return container
 
 
+def likely(condition):
+    """
+    Hint to the compiler that *condition* is usually true; for use in the test
+    of an ``if`` or ``while``. Returns ``bool(condition)``, in the interpreter
+    as in compiled code.
+    """
+    return bool(condition)
+
+
+def unlikely(condition):
+    """
+    Hint to the compiler that *condition* is usually false; for use in the test
+    of an ``if`` or ``while``. Returns ``bool(condition)``, in the interpreter
+    as in compiled code.
+    """
+    return bool(condition)
+
+
 __all__ = [
     'typeof',
     'as_numba_type',
@@ -101,4 +119,6 @@ __all__ = [
     'gdb_init',
     'literally',
     'literal_unroll',
+    'likely',
+    'unlikely',
 ]

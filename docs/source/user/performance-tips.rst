@@ -289,6 +289,34 @@ Library requirements and installation
    binutils (``ld`` and ``objdump``). Minimal container images may not include
    these tools.
 
+.. _branch-hints:
+
+Branch hints
+------------
+
+Without profile data the compiler does not know which way a test usually
+goes. In a loop it may lay out the block of a test that is rarely true between
+the instructions that run on every iteration, so that each iteration jumps
+over it. :func:`numba.likely` and :func:`numba.unlikely` tell the compiler
+which outcome to expect; they return ``bool(condition)`` and change nothing
+else::
+
+    from numba import jit, unlikely
+
+    @jit
+    def count(labels, out):
+        bad = 0
+        for i in range(labels.shape[0]):
+            label = labels[i]
+            if unlikely(label < 0 or label >= out.shape[0]):
+                bad += 1
+                continue
+            out[label] += 1
+        return bad
+
+A wrong hint can make the code slower, so use them where one outcome is
+known to be rare.
+
 Linear algebra
 --------------
 Numba supports most of ``numpy.linalg`` in no Python mode. The internal

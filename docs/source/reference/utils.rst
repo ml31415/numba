@@ -32,3 +32,19 @@ These functions can be called from pure Python as well as in
    Same as :func:`~numba.carray`, but the data is assumed to be laid out
    in Fortran order, and the array view is constructed accordingly.
 
+
+Branch hints
+============
+
+These functions can be called from pure Python as well as in
+:term:`nopython mode`.
+
+.. function:: numba.likely(condition)
+
+   Return ``bool(condition)``. In compiled code, tell the compiler that
+   *condition* is usually true (``llvm.expect``). See :ref:`branch-hints`.
+
+.. function:: numba.unlikely(condition)
+
+   Return ``bool(condition)``. In compiled code, tell the compiler that
+   *condition* is usually false (``llvm.expect``). See :ref:`branch-hints`.

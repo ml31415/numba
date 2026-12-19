@@ -81,7 +81,7 @@ from numba.core import errors
 # Re-export typeof
 from numba.misc.special import (
     typeof, prange, pndindex, gdb, gdb_breakpoint, gdb_init,
-    literally, literal_unroll,
+    literally, literal_unroll, likely, unlikely,
 )
 
 # Re-export error classes
@@ -144,6 +144,8 @@ __all__ = [
     "vectorize",
     "objmode",
     "literal_unroll",
+    "likely",
+    "unlikely",
     "get_num_threads",
     "set_num_threads",
     "set_parallel_chunksize",
