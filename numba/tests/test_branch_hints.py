@@ -1,3 +1,5 @@
+import re
+
 import numpy as np
 
 from numba import jit, likely, unlikely
@@ -28,12 +30,24 @@ class TestBranchHints(TestCase):
                 self.assertEqual(branch(value, np.zeros(1)),
                                  branch.py_func(value, np.zeros(1)))
 
+    def expected_weights(self, hint):
+        # the weights llvm.expect left on the branch of the hinted test
+        branch = make_branch(hint)
+        branch(3, np.zeros(1))
+        llvm_ir = branch.inspect_llvm(branch.signatures[0])
+        pattern = r'!"branch_weights", !"expected", i32 (\d+), i32 (\d+)'
+        self.assertRegex(llvm_ir, pattern)
+        weights = re.search(pattern, llvm_ir).groups()
+        return tuple(int(weight) for weight in weights)
+
     def test_branch_weights(self):
-        for hint in (likely, unlikely):
-            branch = make_branch(hint)
-            branch(3, np.zeros(1))
-            llvm_ir = branch.inspect_llvm(branch.signatures[0])
-            self.assertIn('!{!"branch_weights", !"expected"', llvm_ir)
+        # The optimizer may invert the test, so the order of the weights is
+        # not fixed: the two hints must weigh the same branch in opposite
+        # directions.
+        likely_weights = self.expected_weights(likely)
+        unlikely_weights = self.expected_weights(unlikely)
+        self.assertNotEqual(likely_weights[0], likely_weights[1])
+        self.assertEqual(likely_weights, unlikely_weights[::-1])
 
 
 if __name__ == "__main__":
